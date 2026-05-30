@@ -1,33 +1,35 @@
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
+
 import './App.css'
-import { useRef } from 'react'
+import ProjectSidebar from './components/ProjectSidebar'
+import NewProject from './components/NewProject'
+import NoProjectSelected from './components/NoProjectSelected'
+import { useContext } from 'react'
+import SelectedProject from './components/SelectedProject'
+import {ProjectContext, ProjectContextProvider} from '../src/store/task-manager-context'
 
 function App() {
-  const modal = useRef();
 
 
-  const handelUserModal = ()=>{
-    modal.current.open();
+  const {projectsState} = useContext(ProjectContext);
+
+  const selectedProject = projectsState.projects.find(project => project.id === projectsState.selectedProjectId)
+
+  let content = <SelectedProject project={selectedProject}></SelectedProject>;
+
+  if (projectsState.selectedProjectId === null) {
+    content = <NewProject />
+  } else if (projectsState.selectedProjectId === undefined) {
+    content = <NoProjectSelected />
+  } else {
+
   }
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-      </section>
 
-    </>
+
+  return (
+      <main className='h-screen my-8 flex gap-8'>
+        <ProjectSidebar />
+        {content}
+      </main>
   )
 }
 
